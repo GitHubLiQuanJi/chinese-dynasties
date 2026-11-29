@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>中国历代王朝全景图 · 从夏到中华人民共和国</title>
-<meta name="dyn-version" content="dyn-v4-20261129-s8k2">
+<meta name="dyn-version" content="dyn-v5-20261129-r3t7">
 <meta name="description" content="从夏朝到中华人民共和国，纵览中国历代王朝：年代、都城、帝王、大事、文化科技与朝代更替。">
 <style>:root{--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC","Hiragino Sans GB",sans-serif;--navw:200px}
 *{box-sizing:border-box}
@@ -159,13 +159,13 @@ body.compact .extras{display:none}
 .rulers-cta{display:block;margin:0 0 20px;text-align:center}
 .cardbtn{font:inherit;font-size:13px;margin-left:8px;padding:2px 10px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.85}
 /* modal */
-#modal{position:fixed;inset:0;z-index:200;display:none;background:rgba(8,6,4,.72)}
+#modal{position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:200;display:none;background:rgba(8,6,4,.72)}
 #modal.open{display:block}
-html.mlock,body.mlock{overflow:hidden;overscroll-behavior:none}
+/* Lock the page with position:fixed only. overflow:hidden on html is a known
+   iOS Safari bug that also freezes scrolling inside a position:fixed sheet. */
 body.mlock{position:fixed;left:0;right:0;width:100%}
 body.mlock main,body.mlock #nav,body.mlock #toTop{visibility:hidden;pointer-events:none}
-body.mlock main{content-visibility:hidden}
-.sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(960px,94vw);height:min(88vh,860px);max-height:100%;background:#fbf6ea;color:#2a2018;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(960px,94vw);height:min(88vh,860px);height:min(88dvh,860px);max-height:100%;max-height:100dvh;background:#fbf6ea;color:#2a2018;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;min-height:0}
 .mh{flex:none;display:flex;align-items:center;gap:10px;padding:12px 14px 12px 18px;background:var(--mc,#7a3b14);color:#fff;position:relative}
 .mh h3{margin:0;flex:1;font-family:var(--serif);font-size:22px;line-height:1.25;min-width:0}
 .mh h3 small{display:block;font-family:var(--sans);font-weight:400;font-size:13px;opacity:.9;margin-top:1px}
@@ -244,7 +244,7 @@ body.mlock main{content-visibility:hidden}
 .evl .y{color:var(--mc,#7a3b14);font-weight:700;margin-right:6px}
 .cav{font-size:13px;color:#7a6a55;margin-top:20px;border-top:1px dashed #cdbb8f;padding-top:10px}
 @media (max-width:820px){
- .sheet{left:0;top:0;transform:none;width:100%;height:100%;border-radius:0}
+ .sheet{left:0;top:0;transform:none;width:100%;height:100%;height:100dvh;max-height:100dvh;border-radius:0}
  .mh{padding-top:max(12px,env(safe-area-inset-top))}
  .mb{padding:14px 14px max(40px,env(safe-area-inset-bottom))}
  .arc{grid-template-columns:1fr}
@@ -261,29 +261,30 @@ body.mlock main{content-visibility:hidden}
 .dbtn{margin-left:0}
 .dbtn.tr{background:var(--ac);color:var(--bf,#fff);box-shadow:0 1px 4px rgba(0,0,0,.2)}
 @media (hover:hover) and (pointer:fine){.dbtn.tr:hover{filter:brightness(1.08)}}
-.mb.pmode{padding:0;overflow-y:auto}
-.poster{position:relative;overflow:hidden;min-height:70vh;background:var(--mist,#eee);padding-bottom:18px;contain:layout paint}
+.mb.pmode{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.poster{position:relative;flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--mist,#eee)}
 .pbg{position:absolute;inset:0;z-index:0;pointer-events:none}
 .pbg i{position:absolute;left:0;right:0}
 .pbg .t{top:0;height:50%;background:var(--bg) center top/max(100%,640px) auto no-repeat}
 .pbg .b{bottom:0;height:50%;background:var(--bg) center bottom/max(100%,640px) auto no-repeat}
 .pbg .s{top:50%;height:440px;margin-top:-220px;background:linear-gradient(rgba(255,255,255,0),var(--mist) 38%,var(--mist) 62%,rgba(255,255,255,0))}
 .pveil{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 62% 70% at 50% 50%,rgba(255,252,242,.62),rgba(255,252,242,.22) 72%,rgba(255,252,242,0))}
-.pin{position:relative;z-index:2}
-.pbanner{padding:20px 12px 8px;text-align:center}
+.pin{position:relative;z-index:2;flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+.pbanner{flex:none;padding:20px 12px 8px;text-align:center}
 .ptitle{display:inline-block;max-width:96%;margin:0 0 12px;padding:10px 22px;border-radius:14px;background:rgba(255,249,232,.82);box-shadow:0 2px 12px rgba(80,40,10,.18);font-family:var(--serif);font-weight:900;font-size:clamp(21px,5.4vw,38px);line-height:1.3;color:#7f1d1d;letter-spacing:.04em;border:2px solid rgba(185,28,28,.55)}
 .psub{display:block}
 .psub span{position:relative;display:inline-block;padding:5px 34px;background:linear-gradient(#f6e4b8,#e7c98c);border:1.5px solid #a16207;border-radius:6px;color:#6b2f0b;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.12em;box-shadow:0 2px 5px rgba(0,0,0,.2)}
 .psub span::before,.psub span::after{content:"";position:absolute;top:-4px;width:16px;height:calc(100% + 8px);border-radius:8px;background:radial-gradient(circle at 50% 50%,#c68a2e 0 2px,#e4bd72 3px 5px,#d7a54a 6px);border:1.5px solid #a16207}
 .psub span::before{left:-10px}.psub span::after{right:-10px}
-.ppills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 12px 0}
+.ppills{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 12px 0}
 .ppills button{font:inherit;font-size:14px;padding:6px 14px;min-height:38px;border-radius:999px;border:1.5px solid #a16207;background:rgba(255,248,230,.9);color:#6b2f0b;cursor:pointer}
 .ppills button small{margin-left:5px;opacity:.7}
 .ppills button.on{background:#b91c1c;color:#fff;border-color:#7f1d1d}
-.ptools{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 6px;flex-wrap:wrap}
+.ptools{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 6px;flex-wrap:wrap}
 .ptools button{font:inherit;font-size:14px;min-width:42px;min-height:38px;padding:4px 12px;border-radius:10px;border:1.5px solid #a16207;background:rgba(255,248,230,.92);color:#6b2f0b;cursor:pointer}
 .ptools .zv{min-width:48px;text-align:center;font-size:13px;color:#4a2a10;background:rgba(255,248,230,.85);border-radius:8px;padding:2px 6px}
-.pscroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:6px 0 8px;touch-action:pan-x pan-y}
+.pscroll{flex:1 1 0;min-height:320px;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:6px 0 0;touch-action:auto}
+.pfoot{position:sticky;left:0;box-sizing:border-box;padding:4px 0 16px;background:rgba(255,252,242,.78)}
 .pzw{position:relative;margin:0 auto}
 .pcv{position:absolute;left:0;top:0;transform-origin:0 0}
 .pedges{position:absolute;left:0;top:0;pointer-events:none}
@@ -313,12 +314,12 @@ body.mlock main{content-visibility:hidden}
 .lg.l3{width:20px;height:20px;border:0;border-radius:50%;background:#b91c1c;color:#fff;text-align:center;font:700 11px/20px var(--sans);margin:0 5px}
 .lg.l4{width:26px;height:14px;border:2px solid #5b616b;border-radius:4px;background:#d5d7db;margin:0 2px}
 .lg.l5{width:20px;height:20px;border:0;border-radius:50%;background:#d97706;color:#fff;text-align:center;font:700 11px/20px var(--sans);margin:0 5px}
-.sheet.fs{width:100vw;height:100vh;max-height:none;border-radius:0}
+.sheet.fs{left:0;top:0;transform:none;width:100%;height:100%;height:100dvh;max-height:none;border-radius:0}
 @media (max-width:820px){.fsb{display:none}.ptitle{padding:8px 14px}.dbtns{width:100%}.dbtn{flex:1 1 100%}}
 
 @media (max-width:820px){.ptitle{font-size:clamp(18px,5vw,30px);letter-spacing:0;padding:8px 12px}}
 
-.phint{position:relative;z-index:1;text-align:center;font-size:12px;color:#7a5a2a;background:rgba(255,248,230,.85);border:1px solid #d9b977;border-radius:999px;margin:0 auto 4px;padding:3px 12px;width:max-content;max-width:94%}
+.phint{flex:none;position:relative;z-index:1;text-align:center;font-size:12px;color:#7a5a2a;background:rgba(255,248,230,.85);border:1px solid #d9b977;border-radius:999px;margin:0 auto 4px;padding:3px 12px;width:max-content;max-width:94%}
 
 .t-xia{--bf:#fff;--ac:#7a3b14;--panel:rgba(255,252,244,.96);--tx:#241c18;--pb:rgba(0,0,0,.12);background:repeating-linear-gradient(0deg,rgba(110,60,30,.16) 0 3px,transparent 3px 44px),radial-gradient(circle at 20px 20px,rgba(110,60,30,.2) 0 5px,transparent 6px) 0 0/90px 90px,linear-gradient(180deg,#c9a06c,#a37445);}
 .t-shang{--bf:#1b1308;--ac:#e3c36e;--panel:rgba(10,10,14,.88);--tx:#f1eee6;--pb:rgba(255,255,255,.14);background:conic-gradient(from 90deg at 3px 3px,transparent 90deg,rgba(150,200,170,.28) 0) 0 0/26px 26px,linear-gradient(180deg,#2c6258,#1c443f);}
@@ -747,7 +748,7 @@ body.mlock main{content-visibility:hidden}
  <h3>朝代更替，天下大势，分合有时</h3>
  <p>说明：夏、商、西周年代依据夏商周断代工程（约前2070–约前1600；前1600–前1046），共和元年（前841）起有确切纪年。分立政权的起止年代、战役时间及人物生平，不同史料略有出入，本页采用通行说法。部分典故源自传说或后世演绎，已尽量标注。</p>
  <p>帝王表按《史记》《汉书》《旧唐书》《宋史》《明史》《清史稿》等通行说法整理，各政权在位年份与世系关系存在不同史料出入；夏、商为传统世系，年代与人物多为传说，西周前期年份据夏商周断代工程拟定，资料不确切处从略。十六国仅收录主要政权。</p>
-<p>版本标记：dyn-v4-20261129-s8k2。本页为纯静态单文件，无外部依赖，可直接双击打开。背景纹样均由 CSS 绘制，仅为朝代风格的示意。</p>
+<p>版本标记：dyn-v5-20261129-r3t7。本页为纯静态单文件，无外部依赖，可直接双击打开。背景纹样均由 CSS 绘制，仅为朝代风格的示意。</p>
 </div></footer>
 </main>
 <button id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
@@ -859,22 +860,54 @@ $$('.era .lede,.era .cards,.era .strip,.era .extras,.band .evs').forEach(functio
 
 /* ---------- modal ---------- */
 var M=$('#modal'),SH=$('.sheet',M),MH=$('.mh h3',M),MB=$('.mb',M),TB=$('.tabs',M),BK=$('.bk',M),CL=$('.cl',M);
-var stack=[],noHist=false,savedY=0;
+var stack=[],noHist=false,savedY=0,opener=null,unlockT=0;
+try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+function pageY(){return window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0}
+function freezeMain(on){
+ var main=document.querySelector('main');
+ if(!main)return;
+ if(on){main.setAttribute('aria-hidden','true');try{main.inert=true}catch(e){main.setAttribute('inert','')}}
+ else{main.removeAttribute('aria-hidden');main.removeAttribute('inert');try{main.inert=false}catch(e){}}
+}
+function restoreY(){
+ var y=savedY||0;
+ window.scrollTo(0,y);
+ var el=opener;
+ if(el&&el.isConnected){
+  var r=el.getBoundingClientRect(),vh=window.innerHeight||0;
+  if(r.bottom<60||r.top>vh-60){
+   try{el.scrollIntoView({block:'center',behavior:'instant'})}catch(e){try{el.scrollIntoView({block:'center'})}catch(e2){el.scrollIntoView()}}
+  }
+ }
+}
 function lock(on){
  if(on&&!document.body.classList.contains('mlock')){
-  savedY=window.pageYOffset||document.documentElement.scrollTop||0;
+  savedY=pageY();
   document.body.style.top=(-savedY)+'px';
   document.body.classList.add('mlock');
-  document.documentElement.classList.add('mlock');
+  freezeMain(true);
  }else if(!on&&document.body.classList.contains('mlock')){
   document.body.classList.remove('mlock');
-  document.documentElement.classList.remove('mlock');
   document.body.style.top='';
-  window.scrollTo(0,savedY);
+  freezeMain(false);
+  void document.body.offsetHeight;
+  restoreY();
+  requestAnimationFrame(function(){restoreY();requestAnimationFrame(restoreY)});
+  if(unlockT)clearTimeout(unlockT);
+  unlockT=setTimeout(function(){restoreY();unlockT=0},80);
+  setTimeout(function(){restoreY();/* keep opener until last tick */},250);
  }
 }
 function curTop(){return stack[stack.length-1]}
-function openM(it){
+function rememberOpener(from,it){
+ if(stack.length)return;
+ if(from&&from.nodeType){opener=from;return}
+ if(it&&it.t==='d'&&it.id){
+  opener=document.querySelector('#'+it.id+' .dbtn.tr')||document.getElementById(it.id)
+ }
+}
+function openM(it,from){
+ rememberOpener(from,it);
  var t=curTop();if(t)t.sc=MB.scrollTop;
  stack.push(it);
  if(!noHist){try{history.pushState({m:stack.length},'')}catch(e){noHist=true}}
@@ -901,11 +934,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();
  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('nl')){e.preventDefault();e.target.click()}});
 document.addEventListener('click',function(e){
  var t=e.target.closest&&e.target.closest('[data-p],[data-r],[data-d],[data-b]');if(!t)return;
- if(t.closest('#modal')===null||true){
-  if(t.hasAttribute('data-d')){e.preventDefault();openM({t:'d',id:t.getAttribute('data-d'),tab:t.getAttribute('data-tab')||'ov'})}
-  else if(t.hasAttribute('data-r')){e.preventDefault();openM({t:'r',id:t.getAttribute('data-r')})}
-  else if(t.hasAttribute('data-b')){e.preventDefault();openM({t:'b',id:t.getAttribute('data-b')})}
-  else if(t.hasAttribute('data-p')){e.preventDefault();openM({t:'p',id:t.getAttribute('data-p')})}}});
+ var from=t.closest('#modal')?null:t;
+ if(t.hasAttribute('data-d')){e.preventDefault();openM({t:'d',id:t.getAttribute('data-d'),tab:t.getAttribute('data-tab')||'ov'},from)}
+ else if(t.hasAttribute('data-r')){e.preventDefault();openM({t:'r',id:t.getAttribute('data-r')},from)}
+ else if(t.hasAttribute('data-b')){e.preventDefault();openM({t:'b',id:t.getAttribute('data-b')},from)}
+ else if(t.hasAttribute('data-p')){e.preventDefault();openM({t:'p',id:t.getAttribute('data-p')},from)}});
 
 function setHead(color,title,sub){SH.style.setProperty('--mc',color);MH.innerHTML=esc(title)+(sub?'<small>'+esc(sub)+'</small>':'')}
 function chipP(name){var a=D.alias[name];if(!a)return '';return '<button class="chip" '+(a.charAt(0)==='r'?'data-r="'+esc(a.slice(2))+'"':a.charAt(0)==='b'?'data-b="'+esc(a.slice(2))+'"':'data-p="'+esc(a.slice(2))+'"')+'>'+esc(name)+'</button>'}
@@ -1107,13 +1140,13 @@ function posterHTML(it,e,regs){
  it._dim={W:W,H:H2,wide:wide,cw:cw};
  var bgs=[];
  var leg='<div class="plegend"><h5>图例</h5><div><i class="lg l1"></i>实线 = 父子关系</div><div><i class="lg l2"></i>虚线 = 非父子（兄弟、叔侄、过继、篡位、禅让等）</div><div><i class="lg l3">1</i>红圆数字 = 帝王顺序</div><div><i class="lg l4"></i>灰框 = 未登基（太子、藩王等）</div><div><i class="lg l5">一</i>金色标记 = 见“传承要点”</div><p>在位年数按公历年份相减取约数；年号取前两个；未登基者不计在位。'+(g.note?esc(g.note):'')+'</p></div>';
- return '<div class="poster" style="--bg:url(assets/bg/'+bgf+'.webp);--mist:'+mist+'"><div class="pbg"><i class="t"></i><i class="b"></i><i class="s"></i></div><div class="pveil"></div><div class="pin"><div class="pbanner"><h3 class="ptitle">'+esc(title)+'</h3><div class="psub"><span>看懂血缘关系，理清皇位传承</span></div></div>'+pills+'<div class="ptools"><button type="button" data-z="-">－</button><span class="zv">100%</span><button type="button" data-z="+">＋</button><button type="button" data-z="fit">适应宽度</button><button type="button" data-z="fs" class="fsb">全屏</button></div><div class="pscroll"><div class="pzw"><div class="pcv" style="width:'+W+'px;height:'+H2+'px">'+svg.join('')+cards.join('')+co.join('')+'</div></div></div>'+list+leg+'</div></div>'}
+ return '<div class="poster" style="--bg:url(assets/bg/'+bgf+'.webp);--mist:'+mist+'"><div class="pbg"><i class="t"></i><i class="b"></i><i class="s"></i></div><div class="pveil"></div><div class="pin"><div class="pbanner"><h3 class="ptitle">'+esc(title)+'</h3><div class="psub"><span>看懂血缘关系，理清皇位传承</span></div></div>'+pills+'<div class="ptools"><button type="button" data-z="-">－</button><span class="zv">100%</span><button type="button" data-z="+">＋</button><button type="button" data-z="fit">适应宽度</button><button type="button" data-z="fs" class="fsb">全屏</button></div><div class="pscroll"><div class="pzw"><div class="pcv" style="width:'+W+'px;height:'+H2+'px">'+svg.join('')+cards.join('')+co.join('')+'</div></div><div class="pfoot">'+list+leg+'</div></div></div></div>'}
 function posterInit(it){
  var d=it._dim;if(!d)return;var P=$('.poster',MB);
- function set(z){z=Math.max(.35,Math.min(1.6,z));it.z=z;var zw=$('.pzw',MB),cv=$('.pcv',MB);zw.style.width=Math.ceil(d.W*z)+'px';zw.style.height=Math.ceil(d.H*z)+'px';cv.style.transform='scale('+z+')';$('.zv',MB).textContent=Math.round(z*100)+'%'}
+ function set(z){z=Math.max(.35,Math.min(1.6,z));it.z=z;var zw=$('.pzw',MB),cv=$('.pcv',MB),sc=$('.pscroll',MB),ft=$('.pfoot',MB);zw.style.width=Math.ceil(d.W*z)+'px';zw.style.height=Math.ceil(d.H*z)+'px';cv.style.transform='scale('+z+')';$('.zv',MB).textContent=Math.round(z*100)+'%';if(ft&&sc)ft.style.width=sc.clientWidth+'px'}
  var z0=it.z!=null?it.z:(d.wide?Math.min(1,Math.max(.72,(d.cw-32)/d.W)):.9);
  set(z0);
- var sc0=$('.pscroll',MB);if(sc0.scrollWidth>sc0.clientWidth+4){var h0=document.createElement('div');h0.className='phint';h0.textContent='← 左右滑动查看完整世系图 · 点按任意卡片看生平 →';sc0.parentNode.insertBefore(h0,sc0);var r0=$('.pc',MB);if(r0&&!it.sx){sc0.scrollLeft=Math.max(0,r0.offsetLeft*(it.z||z0)+62*(it.z||z0)-sc0.clientWidth/2)}}
+ var sc0=$('.pscroll',MB),ft0=$('.pfoot',MB);if(ft0)ft0.style.width=sc0.clientWidth+'px';if(sc0.scrollWidth>sc0.clientWidth+4){var h0=document.createElement('div');h0.className='phint';h0.textContent='↕ 拖动查看完整世系图 · 点按任意卡片看生平';sc0.parentNode.insertBefore(h0,sc0);var r0=$('.pc',MB);if(r0&&!it.sx){sc0.scrollLeft=Math.max(0,r0.offsetLeft*(it.z||z0)+62*(it.z||z0)-sc0.clientWidth/2)}}
  $('.ptools',MB).onclick=function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-z');
   if(v==='-')set((it.z||1)-.1);else if(v==='+')set((it.z||1)+.1);else if(v==='fit')set(($('.pscroll',MB).clientWidth-8)/d.W);
   else if(v==='fs'){var f=SH.classList.toggle('fs');b.textContent=f?'退出全屏':'全屏'}};
